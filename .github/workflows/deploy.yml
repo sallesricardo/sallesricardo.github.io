@@ -1,38 +1,29 @@
-name: Deploy Astro no GitHub Pages
+name: Deploy no GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
 
-# Permissões necessárias para o GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do código
+      - name: Baixar o código
         uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - name: Instalar, compilar e preparar o site
+        uses: withastro/action@v3
         with:
-          node-version: 24
-          cache: 'npm'
-
-      - name: Instalar dependências
-        run: npm install
-
-      - name: Build do Astro
-        run: npm run build
-
-      - name: Upload do artefato
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
+          node-version: 22
 
   deploy:
     needs: build
@@ -41,6 +32,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy para GitHub Pages
+      - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

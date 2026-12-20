@@ -1,0 +1,39 @@
+---
+import ProjectTile from './ProjectTile.astro';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+
+const [featured, ...others] = projects;
+---
+
+<section id="projetos" class="section container">
+  <h2 class="section__title">Projetos selecionados</h2>
+
+  <div class="row">
+    {featured && <ProjectTile project={featured} featured />}
+
+    <div class="side">
+      <div class="card" id="sobre">
+        <p class="eyebrow">Sobre</p>
+        <h3>Olá, sou {site.name}.</h3>
+        <p>{site.about}</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow eyebrow--spaced">Minha stack</p>
+        <ul class="chips">
+          {site.stack.map((item) => <li class="chip-tag">{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {
+    others.length > 0 && (
+      <div class="row row--tiles">
+        {others.map((project) => (
+          <ProjectTile project={project} />
+        ))}
+      </div>
+    )
+  }
+</section>

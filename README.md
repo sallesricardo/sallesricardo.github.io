@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# Portfólio · Astro
 
-```sh
-npm create astro@latest -- --template minimal
+Site estático feito com [Astro](https://astro.build), pronto para o GitHub Pages.
+
+## Rodar localmente
+
+Requer Node.js 18.20.8 ou superior (recomendado: 22).
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+O site abre em `http://localhost:4321/NOME-DO-REPOSITORIO/` (o caminho segue o valor de `base`).
 
-## 🚀 Project Structure
+## O que editar
 
-Inside of your Astro project, you'll see the following folders and files:
+| Arquivo | Para quê |
+| --- | --- |
+| `src/data/site.ts` | Nome, e-mail, GitHub, LinkedIn, texto "Sobre" e stack |
+| `src/data/projects.ts` | Seus projetos (o primeiro aparece em destaque) |
+| `public/projects/` | Capturas de tela dos projetos (use `image: 'projects/arquivo.png'`) |
+| `src/styles/global.css` | Cores e tipografia (variáveis no topo, `--accent` muda o destaque) |
+| `astro.config.mjs` | `site` e `base` do GitHub Pages |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Publicar no GitHub Pages
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+1. Crie um repositório no GitHub e envie este projeto para a branch `main`.
+2. Em `astro.config.mjs`, ajuste:
+   - **Repositório `seu-usuario.github.io`:** `site: 'https://seu-usuario.github.io'` e apague a linha `base`.
+   - **Outro nome (ex.: `portfolio`):** `site: 'https://seu-usuario.github.io'` e `base: '/portfolio'`.
+3. No GitHub, vá em **Settings → Pages** e escolha **Source: GitHub Actions**.
+4. Faça um push na `main`. O workflow em `.github/workflows/deploy.yml` compila e publica sozinho.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+O endereço final será `https://seu-usuario.github.io/portfolio/` (ou a raiz, no caso do repositório `seu-usuario.github.io`).
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Domínio próprio (depois)
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Quando quiser migrar de plataforma ou usar um domínio seu, remova `base` do `astro.config.mjs`, aponte o domínio em **Settings → Pages → Custom domain** (ou na plataforma nova) e atualize `site`. O projeto também roda sem mudanças em Vercel, Netlify e Cloudflare Pages.

@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+import { withBase } from '../utils/url';
+---
+
+<header class="site-header container">
+  <a class="brand" href={withBase()}>{site.handle}</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a class="nav__cta" href="#contato">Contato</a>
+  </nav>
+</header>
