@@ -11,6 +11,5 @@ import { defineConfig } from 'astro/config';
 //      site: 'https://seu-usuario.github.io'
 //      base: '/portfolio'
 export default defineConfig({
-  site: 'https://SEU-USUARIO.github.io',
-  base: '/NOME-DO-REPOSITORIO',
+  site: 'https://sallesricardo.github.io/',
 });
