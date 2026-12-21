@@ -1,0 +1,55 @@
+---
+import type { Project } from '../data/projects';
+import { withBase } from '../utils/url';
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const src = project.image ? withBase(project.image) : undefined;
+---
+
+<article class:list={['tile', { 'tile--featured': featured }]}>
+  <div class="tile__frame">
+    {
+      src ? (
+        <img src={src} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" />
+      ) : (
+        <span class="tile__placeholder">Adicione uma captura em public/projects</span>
+      )
+    }
+  </div>
+  <div class="tile__body">
+    <h3 class="tile__title">{project.title}</h3>
+    <span class="tile__tags">{project.tags}</span>
+    <p class="tile__description">{project.description}</p>
+    {
+      (project.github || project.demo) && (
+        <div class="tile__links">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Código do projeto ${project.title} no GitHub`}
+            >
+              GitHub ↗
+            </a>
+          )}
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ver o projeto ${project.title} no ar`}
+            >
+              Ver no ar ↗
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>
